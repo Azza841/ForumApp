@@ -1,0 +1,32 @@
+@model SujetFormVm
+@{ ViewData["Title"] = "Nouveau sujet"; }
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-1">Nouveau sujet</h1>
+        <p class="text-muted">Forum : <strong>@Model.ForumTitre</strong></p>
+
+        <form asp-action="Create" method="post">
+            <input type="hidden" asp-for="ForumId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Titre" class="form-label"></label>
+                <input asp-for="Titre" class="form-control" />
+                <span asp-validation-for="Titre" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Message" class="form-label"></label>
+                <textarea asp-for="Message" class="form-control" rows="8"></textarea>
+                <span asp-validation-for="Message" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MotsCles" class="form-label"></label>
+                <input asp-for="MotsCles" class="form-control" />
+                <span asp-validation-for="MotsCles" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Publier</button>
+            <a class="btn btn-link" asp-controller="Forums" asp-action="Details" asp-route-id="@Model.ForumId">Annuler</a>
+        </form>
+    </div>
+</div>

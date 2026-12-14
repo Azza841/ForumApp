@@ -1,0 +1,77 @@
+@model List<ThemeAccueilVm>
+@{ ViewData["Title"] = "Accueil"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Thèmes du forum</h1>
+    @if (User.IsInRole(RolesForum.Moderateur))
+    {
+        <a class="btn btn-primary" asp-controller="Themes" asp-action="Create">+ Nouveau thème</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Aucun thème pour le moment.</p>
+}
+
+@foreach (var theme in Model)
+{
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center bg-dark text-white">
+            <div>
+                <strong>@theme.Titre</strong>
+                @if (!string.IsNullOrEmpty(theme.Description))
+                {
+                    <span class="small text-white-50 ms-2">@theme.Description</span>
+                }
+            </div>
+            @if (User.IsInRole(RolesForum.Moderateur))
+            {
+                <div class="d-flex gap-2">
+                    <a class="btn btn-sm btn-light" asp-controller="Forums" asp-action="Create" asp-route-themeId="@theme.Id">+ Forum</a>
+                    <a class="btn btn-sm btn-outline-light" asp-controller="Themes" asp-action="Edit" asp-route-id="@theme.Id">Modifier</a>
+                    <form asp-controller="Themes" asp-action="Delete" asp-route-id="@theme.Id" method="post"
+                          onsubmit="return confirm('Supprimer ce thème, ses forums et tous leurs messages ?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                </div>
+            }
+        </div>
+        <ul class="list-group list-group-flush">
+            @if (!theme.Forums.Any())
+            {
+                <li class="list-group-item text-muted">Aucun forum dans ce thème.</li>
+            }
+            @foreach (var forum in theme.Forums)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <a asp-controller="Forums" asp-action="Details" asp-route-id="@forum.Id" class="fw-semibold">@forum.Titre</a>
+                        @if (!string.IsNullOrEmpty(forum.Description))
+                        {
+                            <div class="small text-muted">@forum.Description</div>
+                        }
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="small text-muted text-end">
+                            @forum.NbSujets sujet(s) - @forum.NbMessages message(s)
+                            @if (forum.DernierMessage.HasValue)
+                            {
+                                <br />
+                                <span>Dernier : @forum.DernierMessage.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                            }
+                        </div>
+                        @if (User.IsInRole(RolesForum.Moderateur))
+                        {
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Forums" asp-action="Edit" asp-route-id="@forum.Id">Modifier</a>
+                            <form asp-controller="Forums" asp-action="Delete" asp-route-id="@forum.Id" method="post"
+                                  onsubmit="return confirm('Supprimer ce forum et tous ses messages ?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                            </form>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+}

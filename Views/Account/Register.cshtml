@@ -1,0 +1,36 @@
+@model RegisterVm
+@{ ViewData["Title"] = "Inscription"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h1 class="h3 mb-3">Inscription</h1>
+        <p class="text-muted small">Votre inscription devra être validée par un modérateur avant de pouvoir vous connecter.</p>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Pseudonyme" class="form-label"></label>
+                <input asp-for="Pseudonyme" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Pseudonyme" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MotDePasse" class="form-label"></label>
+                <input asp-for="MotDePasse" class="form-control" autocomplete="new-password" />
+                <div class="form-text">6 caractères minimum, avec une majuscule, une minuscule et un chiffre.</div>
+                <span asp-validation-for="MotDePasse" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConfirmerMotDePasse" class="form-label"></label>
+                <input asp-for="ConfirmerMotDePasse" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmerMotDePasse" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Créer mon compte</button>
+        </form>
+    </div>
+</div>

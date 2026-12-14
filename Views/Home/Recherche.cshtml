@@ -1,0 +1,23 @@
+@model RechercheVm
+@{ ViewData["Title"] = "Recherche"; }
+
+<h1 class="h3">Recherche</h1>
+
+<form method="get" asp-action="Recherche" class="row g-2 mb-4">
+    <div class="col-sm-9">
+        <input type="search" name="q" value="@Model.Terme" class="form-control" placeholder="Un ou plusieurs mots-clés..." />
+    </div>
+    <div class="col-sm-3 d-grid">
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+    </div>
+</form>
+
+@if (string.IsNullOrWhiteSpace(Model.Terme))
+{
+    <p class="text-muted">Saisissez un ou plusieurs mots-clés. Ils sont cherchés dans les titres, les messages et les mots-clés des discussions.</p>
+}
+else
+{
+    <p>@Model.Resultats.Count discussion(s) trouvée(s) pour « @Model.Terme ».</p>
+    <partial name="_ListeDiscussions" model="Model.Resultats" />
+}

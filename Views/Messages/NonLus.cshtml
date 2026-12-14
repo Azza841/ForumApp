@@ -1,0 +1,57 @@
+@model MessagesVm
+@{ ViewData["Title"] = "Messages non lus"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h1 class="h3 mb-0">Messages non lus</h1>
+    <div class="d-flex gap-2 align-items-center">
+        <form method="get" asp-action="NonLus" class="d-flex align-items-center gap-2">
+            <div class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" id="abo" name="abonnementsSeulement" value="true"
+                       checked="@Model.AbonnementsSeulement" onchange="this.form.submit()" />
+                <label class="form-check-label" for="abo">Mes abonnements seulement</label>
+            </div>
+        </form>
+        @if (Model.Messages.Any())
+        {
+            <form asp-action="MarquerToutLu" method="post">
+                <input type="hidden" name="abonnementsSeulement" value="@Model.AbonnementsSeulement.ToString().ToLower()" />
+                <button type="submit" class="btn btn-sm btn-primary">Tout marquer comme lu</button>
+            </form>
+        }
+    </div>
+</div>
+
+@if (!Model.Messages.Any())
+{
+    <div class="alert alert-success">Aucun message non lu. 🎉</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle bg-white">
+            <thead class="table-light">
+                <tr><th>Sujet</th><th>Auteur</th><th>Message</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var m in Model.Messages)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="Discussions" asp-action="Details" asp-route-id="@m.SujetId" asp-fragment="post-@m.Id">@m.TitreSujet</a>
+                        @if (m.EstReponse) { <span class="badge text-bg-light">réponse</span> }
+                    </td>
+                    <td>@m.Auteur</td>
+                    <td class="small">@(m.Extrait.Length > 100 ? m.Extrait.Substring(0, 100) + "..." : m.Extrait)</td>
+                    <td class="small text-nowrap">@m.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-end">
+                        <form asp-action="MarquerLu" asp-route-id="@m.Id" method="post">
+                            <input type="hidden" name="abonnementsSeulement" value="@Model.AbonnementsSeulement.ToString().ToLower()" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Marquer comme lu</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,23 @@
+body { background-color: #f5f6f8; }
+
+/* Le texte des messages garde les retours à la ligne saisis par l'auteur */
+.msg { white-space: pre-wrap; word-wrap: break-word; }
+
+.avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-defaut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #6c757d;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.navbar form .btn-link { text-decoration: none; }

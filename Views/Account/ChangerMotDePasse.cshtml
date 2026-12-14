@@ -1,0 +1,28 @@
+@model ChangerMotDePasseVm
+@{ ViewData["Title"] = "Changer le mot de passe"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h1 class="h3 mb-3">Changer le mot de passe</h1>
+        <form asp-action="ChangerMotDePasse" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="AncienMotDePasse" class="form-label"></label>
+                <input asp-for="AncienMotDePasse" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="AncienMotDePasse" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NouveauMotDePasse" class="form-label"></label>
+                <input asp-for="NouveauMotDePasse" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="NouveauMotDePasse" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConfirmerMotDePasse" class="form-label"></label>
+                <input asp-for="ConfirmerMotDePasse" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmerMotDePasse" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Modifier</button>
+            <a class="btn btn-link" asp-action="Profil">Annuler</a>
+        </form>
+    </div>
+</div>

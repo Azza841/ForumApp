@@ -1,0 +1,36 @@
+@model MessagesVm
+@{ ViewData["Title"] = "Archives"; }
+
+<h1 class="h3 mb-3">Messages archivés</h1>
+<p class="text-muted small">Les messages marqués comme lus sont archivés automatiquement.</p>
+
+@if (!Model.Messages.Any())
+{
+    <p class="text-muted">Aucun message archivé.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle bg-white">
+            <thead class="table-light">
+                <tr><th>Sujet</th><th>Auteur</th><th>Message</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var m in Model.Messages)
+            {
+                <tr>
+                    <td><a asp-controller="Discussions" asp-action="Details" asp-route-id="@m.SujetId" asp-fragment="post-@m.Id">@m.TitreSujet</a></td>
+                    <td>@m.Auteur</td>
+                    <td class="small">@(m.Extrait.Length > 100 ? m.Extrait.Substring(0, 100) + "..." : m.Extrait)</td>
+                    <td class="small text-nowrap">@m.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-end">
+                        <form asp-action="RemettreNonLu" asp-route-id="@m.Id" method="post">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Remettre en non lu</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

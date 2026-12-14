@@ -1,0 +1,38 @@
+@model List<DiscussionResume>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Aucune discussion pour le moment.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>Sujet</th>
+                    <th>Auteur</th>
+                    <th class="text-center">Réponses</th>
+                    <th>Dernier message</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var d in Model)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="Discussions" asp-action="Details" asp-route-id="@d.Id" class="fw-semibold">@d.Titre</a>
+                        @if (!string.IsNullOrEmpty(d.ForumTitre))
+                        {
+                            <div class="small text-muted">dans <a asp-controller="Forums" asp-action="Details" asp-route-id="@d.ForumId">@d.ForumTitre</a></div>
+                        }
+                    </td>
+                    <td>@d.Auteur</td>
+                    <td class="text-center">@d.NbReponses</td>
+                    <td>@d.DateDernierMessage.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

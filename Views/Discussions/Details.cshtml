@@ -1,0 +1,78 @@
+@model DiscussionDetailsVm
+@{ ViewData["Title"] = Model.Sujet.Titre; }
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Accueil</a></li>
+        <li class="breadcrumb-item">@Model.ThemeTitre</li>
+        <li class="breadcrumb-item"><a asp-controller="Forums" asp-action="Details" asp-route-id="@Model.ForumId">@Model.ForumTitre</a></li>
+        <li class="breadcrumb-item active">@Model.Sujet.Titre</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">@Model.Sujet.Titre</h1>
+        @if (!string.IsNullOrEmpty(Model.Sujet.MotsCles))
+        {
+            <div class="small text-muted">Mots-clés : @Model.Sujet.MotsCles</div>
+        }
+    </div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        if (Model.EstAbonne)
+        {
+            <form asp-action="Unsubscribe" asp-route-id="@Model.SujetId" method="post">
+                <button type="submit" class="btn btn-outline-secondary btn-sm">🔕 Se désabonner</button>
+            </form>
+        }
+        else
+        {
+            <form asp-action="Subscribe" asp-route-id="@Model.SujetId" method="post">
+                <button type="submit" class="btn btn-outline-primary btn-sm">🔔 S'abonner</button>
+            </form>
+        }
+    }
+</div>
+
+<partial name="_Post" model="Model.Sujet" />
+
+@if (Model.Reponses.Any())
+{
+    <h2 class="h5 mt-4 mb-3">@Model.Reponses.Count réponse(s)</h2>
+    foreach (var reponse in Model.Reponses)
+    {
+        <partial name="_Post" model="reponse" />
+    }
+}
+
+<div class="card mt-4" id="formulaire-reponse">
+    <div class="card-body">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <h2 class="h5">Votre réponse</h2>
+            @if (Model.ParentId.HasValue)
+            {
+                <div class="alert alert-secondary py-2 small">
+                    En réponse au message de <strong>@Model.ParentAuteur</strong>
+                    - <a asp-action="Details" asp-route-id="@Model.SujetId">annuler la citation</a>
+                </div>
+            }
+            <form asp-action="Reply" method="post">
+                <input type="hidden" name="SujetId" value="@Model.SujetId" />
+                <input type="hidden" name="ParentId" value="@Model.ParentId" />
+                <div class="mb-3">
+                    <textarea name="Message" class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publier la réponse</button>
+            </form>
+        }
+        else
+        {
+            <p class="mb-0">
+                <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Connectez-vous</a>
+                pour répondre à cette discussion.
+            </p>
+        }
+    </div>
+</div>

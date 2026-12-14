@@ -1,0 +1,58 @@
+@model PostVm
+@{
+    var confirmation = Model.EstSujet ? "Supprimer ce sujet et toutes ses réponses ?" : "Supprimer ce message ?";
+}
+
+<div class="card mb-3" id="post-@Model.Id">
+    <div class="row g-0">
+        <div class="col-md-2 text-center bg-light p-3 border-end">
+            @if (!string.IsNullOrEmpty(Model.AuteurAvatar))
+            {
+                <img src="~/uploads/avatars/@Model.AuteurAvatar" alt="Avatar" class="avatar mb-2" />
+            }
+            else
+            {
+                <div class="avatar avatar-defaut mb-2">@(char.ToUpper(Model.AuteurPseudo[0]))</div>
+            }
+            <div class="fw-semibold">@Model.AuteurPseudo</div>
+        </div>
+        <div class="col-md-10">
+            <div class="card-body">
+                <div class="small text-muted mb-2">
+                    Posté le @Model.DateCreation.ToString("dd/MM/yyyy à HH:mm")
+                    @if (Model.DateModification.HasValue)
+                    {
+                        <span>(modifié le @Model.DateModification.Value.ToString("dd/MM/yyyy à HH:mm"))</span>
+                    }
+                    @if (Model.ParentId.HasValue && !string.IsNullOrEmpty(Model.ParentAuteur))
+                    {
+                        <span> - en réponse à <a href="#post-@Model.ParentId">@Model.ParentAuteur</a></span>
+                    }
+                </div>
+
+                <div class="msg">@Model.Message</div>
+
+                @if (!string.IsNullOrEmpty(Model.AuteurSignature))
+                {
+                    <hr />
+                    <div class="small text-muted fst-italic">@Model.AuteurSignature</div>
+                }
+
+                <div class="mt-3 d-flex gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="btn btn-sm btn-outline-primary" href="?repondreA=@Model.Id#formulaire-reponse">Répondre</a>
+                    }
+                    @if (Model.PeutGerer)
+                    {
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Discussions" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+                        <form asp-controller="Discussions" asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                              onsubmit="return confirm('@confirmation');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

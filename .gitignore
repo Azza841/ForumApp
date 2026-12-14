@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+forum.db
+forum.db-shm
+forum.db-wal
+wwwroot/uploads/avatars/*
+!wwwroot/uploads/avatars/.gitkeep

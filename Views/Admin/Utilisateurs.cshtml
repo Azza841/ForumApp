@@ -1,0 +1,79 @@
+@model List<UtilisateurLigneVm>
+@{ ViewData["Title"] = "Administration des utilisateurs"; }
+
+<h1 class="h3 mb-3">Administration des utilisateurs</h1>
+
+<div class="table-responsive">
+    <table class="table align-middle bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Pseudonyme</th>
+                <th>E-mail</th>
+                <th>Inscrit le</th>
+                <th class="text-center">Messages</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td class="fw-semibold">
+                    @u.Pseudonyme
+                    @if (u.EstModerateur) { <span class="badge text-bg-dark">Modérateur</span> }
+                </td>
+                <td class="small">@u.Email</td>
+                <td class="small">@u.DateInscription.ToString("dd/MM/yyyy")</td>
+                <td class="text-center">@u.NbMessages</td>
+                <td>
+                    @if (!u.Valide) { <span class="badge text-bg-warning">À valider</span> }
+                    else if (!u.Actif) { <span class="badge text-bg-secondary">Désactivé</span> }
+                    else { <span class="badge text-bg-success">Actif</span> }
+                </td>
+                <td>
+                    <div class="d-flex flex-wrap gap-1">
+                        @if (!u.Valide)
+                        {
+                            <form asp-action="Valider" asp-route-id="@u.Id" method="post">
+                                <button class="btn btn-sm btn-success">Valider</button>
+                            </form>
+                        }
+                        @if (u.Valide && u.Actif && !u.EstMoi)
+                        {
+                            <form asp-action="Desactiver" asp-route-id="@u.Id" method="post">
+                                <button class="btn btn-sm btn-outline-secondary">Désactiver</button>
+                            </form>
+                        }
+                        @if (u.Valide && !u.Actif)
+                        {
+                            <form asp-action="Reactiver" asp-route-id="@u.Id" method="post">
+                                <button class="btn btn-sm btn-outline-success">Réactiver</button>
+                            </form>
+                        }
+                        @if (u.Valide && !u.EstModerateur)
+                        {
+                            <form asp-action="Promouvoir" asp-route-id="@u.Id" method="post">
+                                <button class="btn btn-sm btn-outline-dark">Nommer modérateur</button>
+                            </form>
+                        }
+                        @if (u.EstModerateur && !u.EstMoi)
+                        {
+                            <form asp-action="Retrograder" asp-route-id="@u.Id" method="post">
+                                <button class="btn btn-sm btn-outline-dark">Retirer modérateur</button>
+                            </form>
+                        }
+                        @if (!u.EstMoi)
+                        {
+                            <form asp-action="Supprimer" asp-route-id="@u.Id" method="post"
+                                  onsubmit="return confirm('Supprimer définitivement ce compte ?');">
+                                <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                            </form>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
